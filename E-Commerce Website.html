@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Portal</title>
+    <style>
+        /* Global Styles */
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #eef2f3, #dfe9f3);
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            background-color: white;
+            padding: 15px 0;
+            margin: 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+        }
+        nav a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 18px;
+            border-radius: 8px;
+            transition: 0.3s ease;
+        }
+        nav a:hover {
+            background-color: #6a11cb;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.1);
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #6a11cb;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        input, button {
+            margin: 10px 0;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+        }
+        input:focus {
+            border-color: #6a11cb;
+            box-shadow: 0 0 6px rgba(106,17,203,0.3);
+            outline: none;
+        }
+        button {
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            background: #f7f7f7;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 10px;
+            transition: 0.2s;
+        }
+        li:hover {
+            background: #eae5ff;
+            transform: scale(1.02);
+        }
+
+        #errorMessage, #loginErrorMessage {
+            color: red;
+            text-align: center;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>E-Commerce Portal</h1>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#" onclick="showSection('home')">Home</a></li>
+            <li><a href="#" onclick="showSection('products')">Product Items</a></li>
+            <li><a href="#" onclick="showSection('contact')">Contact Us</a></li>
+            <li><a href="#" onclick="showSection('about')">About Us</a></li>
+            <li><a href="#" onclick="showSection('login')">Login</a></li>
+            <li><a href="#" onclick="showSection('register')">Register</a></li>
+            <li><a href="#" onclick="showSection('dashboard')">Dashboard</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div id="home" class="section active">
+            <h2>Welcome to Our E-Commerce Portal</h2>
+            <p>Browse products, manage your account, and more!</p>
+        </div>
+
+        <div id="products" class="section">
+            <h2>Product Items</h2>
+            <ul>
+                <li>Laptop - $999</li>
+                <li>Phone - $599</li>
+                <li>Headphones - $199</li>
+            </ul>
+        </div>
+
+        <div id="contact" class="section">
+            <h2>Contact Us</h2>
+            <p>Email: support@ecommerce.com</p>
+            <p>Phone: 123-456-7890</p>
+        </div>
+
+        <div id="about" class="section">
+            <h2>About Us</h2>
+            <p>We are a leading E-Commerce platform offering a wide range of products.</p>
+        </div>
+
+        <div id="login" class="section">
+            <h2>Login</h2>
+            <form id="loginForm">
+                <label>Email:</label>
+                <input type="email" id="loginEmail" required>
+                <label>Password:</label>
+                <input type="password" id="loginPassword" required>
+                <button type="submit">Login</button>
+            </form>
+            <p id="loginErrorMessage"></p>
+        </div>
+
+        <div id="register" class="section">
+            <h2>Register</h2>
+            <form id="registerForm">
+                <label>Username:</label>
+                <input type="text" id="username" required>
+                <label>Email:</label>
+                <input type="email" id="email" required>
+                <label>Password:</label>
+                <input type="password" id="password" required>
+                <label>Confirm Password:</label>
+                <input type="password" id="confirmPassword" required>
+                <button type="submit">Register</button>
+            </form>
+            <p id="errorMessage"></p>
+        </div>
+
+        <div id="dashboard" class="section">
+            <h2>Dashboard</h2>
+            <h3>Orders List</h3>
+            <ul id="ordersList"></ul>
+            <h3>Wishlist</h3>
+            <ul id="wishlist"></ul>
+            <h3>Comments & Reviews</h3>
+            <div id="reviews"></div>
+            <h3>Customer Care</h3>
+            <p>Contact us at support@ecommerce.com</p>
+            <h3>Reporting Options</h3>
+            <button onclick="generateReport()">Generate Report</button>
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+        }
+    </script>
+</body>
+</html>
